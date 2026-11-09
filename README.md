@@ -82,7 +82,9 @@ preview as you go.
 Custom theme templates can use `{provider}`, `{project}`, `{branch}`, `{model}`,
 `{activity}`, `{file}`, `{tokens}`, `{cost}`, `{elapsed}`, `{sessionCount}`, and
 `{state}`. The optional `{provider}` placeholder uses the coding tool's display
-name; built-in themes do not reveal it.
+name, `{providerKey}` its id (such as `claude-code`), and `{providerIcon}` its
+logo as an image; built-in themes reveal none of them. An image can also be any
+`https://` URL.
 
 ## Commands
 

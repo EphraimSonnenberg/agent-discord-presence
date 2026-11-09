@@ -31,6 +31,18 @@ test('an empty asset key means "no image" and is not flagged', () => {
   assert.equal(validateThemeAssets(THEMES.minimal!), true);
 });
 
+test('an https image URL or {providerIcon} is not an asset key and is not flagged', () => {
+  for (const key of ['https://example.com/logo.png', '{providerIcon}']) {
+    const theme = { ...THEMES.minimal!, largeImage: { key, text: '' } };
+    assert.deepEqual(findUnknownAssetKeys(theme), [], key);
+  }
+  const insecure = {
+    ...THEMES.minimal!,
+    largeImage: { key: 'http://example.com/logo.png', text: '' },
+  };
+  assert.deepEqual(findUnknownAssetKeys(insecure), ['http://example.com/logo.png']);
+});
+
 test('status-{state} expands to the full activity-state family and all are valid', () => {
   // playful uses `status-{state}`; it must validate, proving the family is allowed.
   assert.equal(THEMES.playful!.smallImage.key, 'status-{state}');

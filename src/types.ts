@@ -70,6 +70,24 @@ export const PROVIDER_KEYS = Object.freeze(
   Object.keys(PROVIDER_DISPLAY_NAMES) as ProviderKey[],
 ) as readonly ProviderKey[];
 
+/**
+ * Each provider's logo as an image URL, for the `{providerIcon}` theme
+ * placeholder. Discord shows an https URL as an image key directly. The icons
+ * come from homarr-labs/dashboard-icons, pinned to one commit so they cannot
+ * change or disappear underneath a theme. Antigravity has no icon there, so it
+ * shows Gemini's.
+ */
+const ICON_BASE =
+  'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@d767d7327db7f8ebd3715b552523f61889eea41c/png';
+export const PROVIDER_ICONS: Readonly<Record<ProviderKey, string>> = {
+  'claude-code': `${ICON_BASE}/claude-ai.png`,
+  codex: `${ICON_BASE}/openai-light.png`,
+  'gemini-cli': `${ICON_BASE}/google-gemini.png`,
+  opencode: `${ICON_BASE}/opencode.png`,
+  'grok-build': `${ICON_BASE}/grok.png`,
+  antigravity: `${ICON_BASE}/google-gemini.png`,
+};
+
 /** A provider's raw session id is unique only within that provider. */
 export interface SessionIdentity {
   provider: ProviderKey;

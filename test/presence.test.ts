@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { renderPresence } from '../src/core/presence';
 import { THEMES } from '../src/themes/index';
 import { ACTIVITY_STATES } from '../src/themes/assets';
+import { PROVIDER_ICONS } from '../src/types';
 import type { AggregatedState } from '../src/types';
 
 const NOW = 1_700_000_000_000;
@@ -170,4 +171,20 @@ test('built-in theme output does not change with provider identity', () => {
     const fromCodex = renderPresence(theme, { ...richState(), provider: 'codex' }, NOW);
     assert.deepEqual(fromCodex, baseline, name);
   }
+});
+
+test('custom themes render canonical provider icons and provider keys', () => {
+  const custom = {
+    details: '{providerKey}',
+    state: '',
+    largeImage: { key: '{providerIcon}', text: '{provider}' },
+    smallImage: { key: '', text: '' },
+    timer: false,
+    buttons: [],
+  };
+
+  const payload = renderPresence(custom, { ...richState(), provider: 'antigravity' }, NOW);
+  assert.equal(payload.details, 'antigravity');
+  assert.equal(payload.largeImageKey, PROVIDER_ICONS.antigravity);
+  assert.equal(payload.largeImageText, 'Antigravity');
 });

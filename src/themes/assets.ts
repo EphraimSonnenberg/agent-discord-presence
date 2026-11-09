@@ -54,15 +54,25 @@ function expandAssetKey(key: string): string[] {
 }
 
 /**
+ * True for an image key that is not an uploaded asset: an https URL, which
+ * Discord fetches itself, or the `{providerIcon}` placeholder, which renders to
+ * one.
+ */
+function isExternalImage(key: string): boolean {
+  return key.startsWith('https://') || key.includes('{providerIcon}');
+}
+
+/**
  * Validate a single theme's image keys against {@link ALLOWED_ASSET_KEYS}.
  * Returns the list of unknown keys (empty when the theme is valid). An empty
- * key means "no image in this slot" and is never unknown. Pure.
+ * key means "no image in this slot", and an external image is not an asset;
+ * neither is ever unknown. Pure.
  */
 export function findUnknownAssetKeys(theme: Theme): string[] {
   const keys = [theme.largeImage.key, theme.smallImage.key];
   const unknown: string[] = [];
   for (const key of keys) {
-    if (key === '') continue;
+    if (key === '' || isExternalImage(key)) continue;
     for (const resolved of expandAssetKey(key)) {
       if (!ALLOWED_ASSET_KEYS.has(resolved)) unknown.push(resolved);
     }
