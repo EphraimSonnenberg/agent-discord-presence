@@ -8,6 +8,7 @@
  * the marker itself. Its empty reader still opts it into branch resolution
  * from the session's working directory.
  */
+import { readAntigravityTranscript } from './antigravity-transcript';
 import { readCodexRollout } from './codex-rollout';
 import type { ProviderEnrichmentReader } from './enrichment';
 import { readGeminiTranscript } from './gemini-cli-transcript';
@@ -19,4 +20,5 @@ export const ENRICHMENT_READERS: Partial<Record<ProviderKey, ProviderEnrichmentR
   codex: (reference, identity) => readCodexRollout(reference, identity),
   'gemini-cli': (reference, identity) => readGeminiTranscript(reference, identity),
   opencode: () => ({}),
+  antigravity: (reference, identity) => readAntigravityTranscript(reference, identity),
 };

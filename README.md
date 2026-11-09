@@ -21,6 +21,7 @@ and it stays private unless you choose to share more.
 | Codex       | ✅ supported |
 | Gemini CLI  | ✅ supported |
 | OpenCode    | ✅ supported |
+| Antigravity | ✅ supported |
 
 > Built on a provider model — adding a tool only changes how events are read, not
 > the rest. PRs welcome.
@@ -41,7 +42,10 @@ vdp install
 after you approve them, so open Codex once and review them with `/hooks`.
 **Gemini CLI** runs hooks only in folders you trust, so your presence stays off in
 untrusted folders. **OpenCode** gets one global plugin (OpenCode 1.15.11 or newer)
-and picks it up the next time it starts.
+and picks it up the next time it starts. **Antigravity** (the `agy` CLI, the app
+and the IDE) gets one global hook entry in `~/.gemini/config/hooks.json`.
+Antigravity blocks a tool when that hook fails, so run `vdp uninstall` before you
+move or delete vdp. On Windows, vdp must live in a path without spaces.
 
 Open your AI coding tool with the Discord **desktop** app running — your status
 shows up on its own. That's the whole setup.

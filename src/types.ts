@@ -62,6 +62,7 @@ export const PROVIDER_DISPLAY_NAMES = {
   'gemini-cli': 'Gemini CLI',
   opencode: 'OpenCode',
   'grok-build': 'Grok Build',
+  antigravity: 'Antigravity',
 } as const;
 
 export type ProviderKey = keyof typeof PROVIDER_DISPLAY_NAMES;

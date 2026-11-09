@@ -34,6 +34,8 @@ async function loadHookRunner(provider: ProviderKey): Promise<HookRunner | null>
       return (await import('./gemini-cli')).runHook;
     case 'opencode':
       return (await import('./opencode')).runHook;
+    case 'antigravity':
+      return (await import('./antigravity')).runHook;
     default:
       return null;
   }

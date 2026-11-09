@@ -179,16 +179,19 @@ export async function defaultInstallers(): Promise<ProviderInstaller[]> {
     { CodexInstaller },
     { GeminiCliInstaller },
     { OpenCodeInstaller },
+    { AntigravityInstaller },
   ] = await Promise.all([
     import('./claude-code-install'),
     import('./codex-install'),
     import('./gemini-cli-install'),
     import('./opencode-install'),
+    import('./antigravity-install'),
   ]);
   return [
     new ClaudeCodeInstaller(),
     new CodexInstaller(),
     new GeminiCliInstaller(),
     new OpenCodeInstaller(),
+    new AntigravityInstaller(),
   ];
 }

@@ -37,6 +37,22 @@ export function geminiDir(): string {
 }
 
 /**
+ * Antigravity's shared configuration directory, `~/.gemini/config`. The CLI,
+ * the desktop app and the IDE all load global hooks from `hooks.json` here.
+ */
+export function antigravityConfigDir(): string {
+  return path.join(os.homedir(), '.gemini', 'config');
+}
+
+/**
+ * Antigravity CLI's data directory, `~/.gemini/antigravity-cli`. Its presence
+ * shows the CLI was installed even when `agy` is not on PATH.
+ */
+export function antigravityCliDir(): string {
+  return path.join(os.homedir(), '.gemini', 'antigravity-cli');
+}
+
+/**
  * OpenCode's default global config directory: `$XDG_CONFIG_HOME/opencode`,
  * else `~/.config/opencode` (on Windows too). The running tool names its own
  * through `opencode debug paths`; this is where to look without it.
