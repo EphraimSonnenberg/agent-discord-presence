@@ -74,6 +74,9 @@ Themes live in [`src/themes/index.ts`](src/themes/index.ts).
    ```
    {provider} {project} {branch} {model} {activity} {file} {tokens} {cost}
    {elapsed} {sessionCount} {state}
+   {busyCount} {idleCount} {sessionsWord}
+   {sessionPct} {sessionReset} {weekPct} {weekReset}
+   {todayTokens} {todayIn} {todayReplies} {subagents} {subagentsText}
    ```
 
    Empty placeholders collapse gracefully, so a theme degrades cleanly when a

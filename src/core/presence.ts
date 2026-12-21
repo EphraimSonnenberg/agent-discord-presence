@@ -43,6 +43,22 @@ function buildValues(state: AggregatedState, now: number): Values {
     sessionCount: String(state.sessionCount),
     // Drives the `status-{state}` badge; also available as a text token.
     state: state.state ?? 'idle',
+    // Claude Code plan usage and today's totals (empty unless the theme asks for them).
+    sessionPct: state.usage?.sessionPct != null ? `${state.usage.sessionPct}%` : '',
+    sessionReset: state.usage?.sessionReset ?? '',
+    weekPct: state.usage?.weekPct != null ? `${state.usage.weekPct}%` : '',
+    weekReset: state.usage?.weekReset ?? '',
+    todayTokens: state.usage?.todayOut != null ? formatTokens(state.usage.todayOut) : '',
+    todayIn: state.usage?.todayIn != null ? formatTokens(state.usage.todayIn) : '',
+    todayReplies: state.usage?.todayReplies != null ? String(state.usage.todayReplies) : '',
+    sessionsWord: state.sessionCount === 1 ? 'session' : 'sessions',
+    busyCount: String(state.busyCount ?? 0),
+    idleCount: String(Math.max(0, state.sessionCount - (state.busyCount ?? 0))),
+    subagents: String(state.usage?.subagents ?? 0),
+    // "3 subagents" / "1 subagent"; empty when none, so a separator collapses.
+    subagentsText: state.usage?.subagents
+      ? `${state.usage.subagents} ${state.usage.subagents === 1 ? 'subagent' : 'subagents'}`
+      : '',
   };
 }
 

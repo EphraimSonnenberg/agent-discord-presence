@@ -86,6 +86,18 @@ name, `{providerKey}` its id (such as `claude-code`), and `{providerIcon}` its
 logo as an image; built-in themes reveal none of them. An image can also be any
 `https://` URL.
 
+Session and agent counts: `{busyCount}` (sessions that are not idle),
+`{idleCount}`, and `{sessionsWord}` ("session" / "sessions").
+
+Claude Code usage placeholders are opt-in: nothing below runs unless your theme
+uses it. `{sessionPct}`, `{sessionReset}`, `{weekPct}` and `{weekReset}` show
+your 5-hour and weekly plan usage (read in the background every few minutes
+with `claude -p /usage`, which makes no model call; set `VDP_CLAUDE_BIN` to use
+a different `claude` binary). `{todayTokens}`, `{todayIn}` and `{todayReplies}`
+total today's output tokens, input tokens and replies across every Claude Code
+session on the machine (from `~/.claude/projects`). `{subagents}` and
+`{subagentsText}` ("3 subagents") count subagents running right now.
+
 ## Commands
 
 | Command                    | What it does                                   |

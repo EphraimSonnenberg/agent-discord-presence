@@ -79,6 +79,7 @@ export function aggregate(
 
   return {
     sessionCount: live.length,
+    busyCount: live.filter((m) => m.state && m.state !== 'idle').length,
     provider: current.provider,
     sessionId: current.sessionId,
     startedAt: current.startedAt,

@@ -102,6 +102,7 @@ test('heartbeat keeps a session live without stealing the current session', () =
 
   assert.deepEqual(store.snapshot(NOW + 2_000), {
     sessionCount: 2,
+    busyCount: 2,
     provider: 'codex',
     sessionId: 'meaningful-work',
     startedAt: NOW + 500,

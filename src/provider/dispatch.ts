@@ -46,6 +46,8 @@ export async function dispatchHook(
   args: string[],
   load: HookRunnerLoader = loadHookRunner,
 ): Promise<void> {
+  // Set by the daemon's own `claude -p /usage` probe so it never counts as a session.
+  if (process.env.VDP_SKIP) return;
   try {
     const route = resolveHookRoute(args);
     if (!route) return;

@@ -7,6 +7,8 @@
  *
  *   {provider} {project} {branch} {model} {activity} {file} {tokens} {cost}
  *   {elapsed} {sessionCount} {state}
+ *   {busyCount} {idleCount} {sessionsWord} {sessionPct} {sessionReset} {weekPct}
+ *   {weekReset} {todayTokens} {todayIn} {todayReplies} {subagents} {subagentsText}
  *
  * Empty placeholders collapse gracefully (no "Coding " with a trailing blank).
  * Privacy is simply a function of which placeholders a theme uses — the safe

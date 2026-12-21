@@ -14,6 +14,7 @@
 import { DaemonState } from '../core/daemon-state';
 import { presenceDir } from '../core/paths';
 import { SessionStore } from '../core/session-store';
+import { UsageFeed } from '../core/usage-feed';
 import { UserConfigFile } from '../core/user-config';
 import { createEnrichmentDispatcher, GitBranchResolver } from '../provider/enrichment';
 import { ENRICHMENT_READERS } from '../provider/enrichment-readers';
@@ -42,10 +43,12 @@ export async function startDaemon(_args: string[] = []): Promise<void> {
     readers: ENRICHMENT_READERS,
     resolveBranch: (cwd) => branchResolver.resolve(cwd),
   });
+  const usageFeed = new UsageFeed();
   const tick = createReconcileTick({
     store: new SessionStore(root),
     loadConfig: () => userConfig.load(),
     enrich,
+    usage: (now, needs) => usageFeed.current(now, needs),
     sink: discord,
     writeStatus: (status) => daemon.writeStatus(status),
     pid: process.pid,

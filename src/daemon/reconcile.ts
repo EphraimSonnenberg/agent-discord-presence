@@ -14,6 +14,7 @@
  * run.
  */
 import type { DaemonStatus } from '../core/daemon-state';
+import { usageNeeds, type UsageNeeds } from '../core/usage-feed';
 import { renderPresence } from '../core/presence';
 import type { SessionStore } from '../core/session-store';
 import type { AggregatedState, PresencePayload, Theme } from '../types';
@@ -33,6 +34,8 @@ export interface ReconcileDeps {
   /** Re-read every tick so a saved theme change hot-reloads. */
   loadConfig: () => { theme: Theme };
   enrich: (state: AggregatedState) => Enrichment;
+  /** Optional plan usage + today's totals; only asked for what the theme uses. */
+  usage?: (now: number, needs: UsageNeeds) => AggregatedState['usage'];
   sink: PresenceSink;
   writeStatus: (status: DaemonStatus) => void;
   pid: number;
@@ -72,6 +75,7 @@ export function createReconcileTick(
         cost: snapshot.cost ?? meta.cost,
       };
       const { theme } = deps.loadConfig();
+      if (deps.usage) state.usage = deps.usage(now, usageNeeds(theme));
       await deps.sink.setActivity(renderPresence(theme, state, now));
       deps.writeStatus({
         pid: deps.pid,

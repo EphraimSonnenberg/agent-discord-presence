@@ -138,6 +138,10 @@ export interface AggregatedState extends SessionIdentity {
   file?: string;
   tokens?: number;
   cost?: number;
+  /** Live sessions that are not idle. */
+  busyCount?: number;
+  /** Plan usage and today's totals (core/usage-feed); only filled when the theme uses them. */
+  usage?: import('./core/usage-feed').UsageInfo;
 }
 
 /** What the Discord layer sends, mapped onto Discord's fixed slots. */

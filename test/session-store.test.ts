@@ -117,6 +117,7 @@ test('snapshot aggregates live sessions: count, selected start, and selected ses
   const s = store.snapshot(NOW);
   assert.deepEqual(s, {
     sessionCount: 2,
+    busyCount: 1,
     provider: 'claude-code',
     sessionId: 'new',
     startedAt: NOW,
