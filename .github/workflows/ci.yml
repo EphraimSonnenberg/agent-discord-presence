@@ -8,7 +8,10 @@ on:
 jobs:
   check:
     name: lint · typecheck · test · build
-    runs-on: ubuntu-latest
+    # This repo is itself a fork, so head.repo.fork is always true here: compare the PR's head repo
+    # with this repo instead. PRs from other repos run on GitHub's runner so outside code never
+    # runs in the homelab.
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || fromJSON('["self-hosted","homelab"]') }}
     steps:
       - uses: actions/checkout@v4
 
