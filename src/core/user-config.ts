@@ -61,6 +61,7 @@ function validate(parsed: unknown): UserConfig {
     theme: typeof p.theme === 'string' ? (p.theme as UserConfig['theme']) : DEFAULT_CONFIG.theme,
     overrides: typeof p.overrides === 'object' && p.overrides !== null ? p.overrides : {},
     clientId: typeof p.clientId === 'string' ? p.clientId : undefined,
+    ...(p.hideWhilePrinting === true && { hideWhilePrinting: true }),
   };
 }
 

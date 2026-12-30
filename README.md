@@ -86,6 +86,18 @@ name, `{providerKey}` its id (such as `claude-code`), and `{providerIcon}` its
 logo as an image; built-in themes reveal none of them. An image can also be any
 `https://` URL.
 
+### Hide while 3D printing (optional)
+
+If you also run [print-presence](https://github.com/EphraimSonnenberg/print-presence) with
+`busy_marker = true`, this can step aside so only the print shows. Add to
+`~/.claude/discord-presence/config.json`, then run `vdp restart`:
+
+```json
+"hideWhilePrinting": true
+```
+
+It is off by default.
+
 ## Commands
 
 | Command                    | What it does                                   |

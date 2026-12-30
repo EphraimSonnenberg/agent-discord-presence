@@ -31,7 +31,9 @@ export interface PresenceSink {
 export interface ReconcileDeps {
   store: Pick<SessionStore, 'snapshot'>;
   /** Re-read every tick so a saved theme change hot-reloads. */
-  loadConfig: () => { theme: Theme };
+  loadConfig: () => { theme: Theme; config?: { hideWhilePrinting?: boolean } };
+  /** Whether a 3D print is being shown by print-presence; used with `hideWhilePrinting`. */
+  isPrinting?: (now: number) => boolean;
   enrich: (state: AggregatedState) => Enrichment;
   sink: PresenceSink;
   writeStatus: (status: DaemonStatus) => void;
@@ -62,6 +64,18 @@ export function createReconcileTick(
 
     if (snapshot) {
       idleSince = null;
+      const { theme, config } = deps.loadConfig();
+      if (config?.hideWhilePrinting && deps.isPrinting?.(now)) {
+        await deps.sink.clearActivity();
+        deps.writeStatus({
+          pid: deps.pid,
+          connected: deps.sink.isConnected,
+          sessionCount: snapshot.sessionCount,
+          activity: 'Hidden while printing',
+          updatedAt: now,
+        });
+        return 'active';
+      }
       // Provider-supplied facts win; enrichment only fills the gaps.
       const meta = deps.enrich(snapshot);
       const state: AggregatedState = {
@@ -71,7 +85,6 @@ export function createReconcileTick(
         tokens: snapshot.tokens ?? meta.tokens,
         cost: snapshot.cost ?? meta.cost,
       };
-      const { theme } = deps.loadConfig();
       await deps.sink.setActivity(renderPresence(theme, state, now));
       deps.writeStatus({
         pid: deps.pid,

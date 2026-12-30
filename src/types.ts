@@ -100,6 +100,8 @@ export interface UserConfig {
   overrides?: Partial<Theme>;
   /** Override the Discord application id (defaults to the shared "vibecoder" app). */
   clientId?: string;
+  /** Hide the presence while print-presence reports a running print. Off by default. */
+  hideWhilePrinting?: boolean;
 }
 
 /** One live root session, written by its coding-tool provider. */

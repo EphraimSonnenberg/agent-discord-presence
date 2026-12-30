@@ -194,3 +194,24 @@ test('a session that went stale is treated as idle', async () => {
   assert.equal(await tick(NOW + 21 * MIN), 'idle-continue');
   assert.equal(sink.clears, 1);
 });
+
+test('a print hides the presence only when the option is on', async () => {
+  record('s1', { activity: 'Thinking' }, NOW);
+  let hide = false;
+  let printing = true;
+  const tick = createReconcileTick({
+    ...deps(),
+    loadConfig: () => ({ theme, config: { hideWhilePrinting: hide } }),
+    isPrinting: () => printing,
+  });
+
+  await tick(NOW);
+  assert.equal(sink.payloads.length, 1, 'off by default');
+  hide = true;
+  assert.equal(await tick(NOW + 15 * SEC), 'active');
+  assert.equal(sink.clears, 1);
+  assert.equal(statuses[1]?.activity, 'Hidden while printing');
+  printing = false;
+  await tick(NOW + 30 * SEC);
+  assert.equal(sink.payloads.length, 2, 'comes back after the print');
+});

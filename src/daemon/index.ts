@@ -13,6 +13,7 @@
  */
 import { DaemonState } from '../core/daemon-state';
 import { presenceDir } from '../core/paths';
+import { isPrinting } from '../core/print-marker';
 import { SessionStore } from '../core/session-store';
 import { UserConfigFile } from '../core/user-config';
 import { createEnrichmentDispatcher, GitBranchResolver } from '../provider/enrichment';
@@ -47,6 +48,7 @@ export async function startDaemon(_args: string[] = []): Promise<void> {
     loadConfig: () => userConfig.load(),
     enrich,
     sink: discord,
+    isPrinting,
     writeStatus: (status) => daemon.writeStatus(status),
     pid: process.pid,
   });

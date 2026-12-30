@@ -216,7 +216,7 @@ export async function config(args: string[] = []): Promise<void> {
   }
 
   if (args.includes('--reset')) {
-    userConfig.save(DEFAULT_CONFIG);
+    userConfig.save({ ...DEFAULT_CONFIG, hideWhilePrinting: current.hideWhilePrinting });
     console.log(`${ui.check} reset to the default ${ui.accent('"minimal"')} theme.`);
     console.log(`  ${ui.dim(applyNote(root))}`);
     return;
@@ -284,7 +284,7 @@ export async function config(args: string[] = []): Promise<void> {
       }
     }
 
-    userConfig.save(next);
+    userConfig.save({ ...next, hideWhilePrinting: current.hideWhilePrinting });
     console.log(`\n${ui.check} ${ui.bold('Saved')} ${ui.dim(`to ${userConfig.path}`)}`);
     console.log(`  ${ui.dim(applyNote(root))}`);
   } catch (err) {
